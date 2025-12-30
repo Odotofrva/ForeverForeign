@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever Foreign — Label Roster</title>
+  <meta name="description" content="Forever Foreign — showcasing artists signed to the label. Stream releases directly on-site." />
+
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --panel:#11121a;
+      --panel2:#0f1016;
+      --text:#f2f3f7;
+      --muted:#a7adc0;
+      --line:rgba(255,255,255,.10);
+      --brand:#7c5cff;
+      --brand2:#29d3ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1150px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(124,92,255,.22), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(41,211,255,.14), transparent 55%),
+        radial-gradient(700px 500px at 50% 120%, rgba(124,92,255,.12), transparent 60%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:9px 12px; border:1px solid var(--line);
+      border-radius:999px; color:var(--muted);
+      background:rgba(255,255,255,.03);
+      backdrop-filter: blur(10px);
+      font-size:13px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:999px;
+      background:linear-gradient(120deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 4px rgba(124,92,255,.12);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(14px);
+      background: rgba(11,11,16,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width: 220px;
+    }
+    .logoPh{
+      width:42px; height:42px; border-radius:14px;
+      border:1px dashed rgba(255,255,255,.35);
+      background: rgba(255,255,255,.04);
+      display:grid; place-items:center;
+      color: rgba(255,255,255,.55);
+      font-weight:700;
+      letter-spacing:.08em;
+      font-size:12px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:15px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      line-height:1.1;
+    }
+    .brand span{
+      display:block;
+      margin-top:4px;
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:0;
+      text-transform:none;
+    }
+
+    .navlinks{
+      display:flex; align-items:center; gap:16px;
+    }
+    .navlinks a{
+      padding:10px 10px;
+      border-radius:12px;
+      color:var(--muted);
+      transition:.2s ease;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.05); color:var(--text)}
+    .cta{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid rgba(124,92,255,.35);
+      background: linear-gradient(120deg, rgba(124,92,255,.18), rgba(41,211,255,.10));
+      box-shadow: 0 10px 30px rgba(124,92,255,.12);
+      color:var(--text);
+      font-weight:600;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .cta:hover{transform: translateY(-1px); border-color: rgba(124,92,255,.6)}
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+    }
+
+    /* Hero */
+    .hero{
+      padding:42px 0 22px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .heroCard{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius2);
+      padding:28px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 280px at 20% 0%, rgba(124,92,255,.25), transparent 58%),
+        radial-gradient(500px 240px at 90% 10%, rgba(41,211,255,.18), transparent 55%);
+      pointer-events:none;
+    }
+    .heroCard > *{position:relative}
+    .hero h2{
+      margin:14px 0 8px;
+      font-size:42px;
+      line-height:1.02;
+      letter-spacing:-.02em;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      max-width:58ch;
+      font-size:15.5px;
+      line-height:1.6;
+    }
+    .heroActions{
+      margin-top:18px;
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .ghost{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .ghost:hover{transform: translateY(-1px); background: rgba(255,255,255,.06)}
+    .statCard{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius2);
+      padding:20px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .statTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .statTop b{font-size:13px; letter-spacing:.08em; text-transform:uppercase}
+    .statTop small{color:var(--muted)}
+    .statNum{font-size:36px; font-weight:750; letter-spacing:-.02em}
+    .statHint{color:var(--muted); font-size:13px; line-height:1.5}
+
+    /* Section */
+    section{padding:26px 0}
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:14px;
+    }
+    .sectionHead h3{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-.01em;
+    }
+    .sectionHead p{
+      margin:0;
+      color:var(--muted);
+      font-size:13.5px;
+    }
+
+    /* Controls */
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .input{
+      flex: 1 1 260px;
+      display:flex; align-items:center; gap:10px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:10px 12px;
+    }
+    .input span{color:var(--muted); font-size:13px}
+    .input input{
+      width:100%;
+      border:0; outline:0;
+      background:transparent;
+      color:var(--text);
+      font-size:14px;
+    }
+    select{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+      cursor:pointer;
+    }
+    option{background:#0b0b10}
+
+    /* Artist Grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .card{
+      grid-column: span 4;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      overflow:hidden;
+      cursor:pointer;
+      transition:.18s ease;
+      position:relative;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(124,92,255,.45)}
+    .thumb{
+      aspect-ratio: 16/10;
+      background: linear-gradient(120deg, rgba(124,92,255,.22), rgba(41,211,255,.10));
+      border-bottom: 1px solid var(--line);
+      display:grid;
+      place-items:center;
+      color: rgba(255,255,255,.75);
+      font-weight:700;
+      letter-spacing:.06em;
+    }
+    .cardBody{padding:14px}
+    .cardTitle{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:6px;
+    }
+    .cardTitle h4{margin:0; font-size:16px}
+    .tag{
+      font-size:12px;
+      color: rgba(255,255,255,.85);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .cardMeta{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+    .cardFoot{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      margin-top:10px;
+      color: rgba(255,255,255,.85);
+      font-size:13px;
+    }
+    .mini{
+      display:inline-flex; align-items:center; gap:8px;
+      color:var(--muted);
+    }
+    .mini i{
+      width:8px; height:8px; border-radius:999px;
+      background: rgba(255,255,255,.25);
+      display:inline-block;
+    }
+
+    /* Modal */
+    .backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .backdrop.open{display:flex}
+    .modal{
+      width:min(980px, 100%);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(17,18,26,.92);
+      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .modalTop{
+      display:grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap:0;
+      border-bottom: 1px solid var(--line);
+    }
+    .modalArt{
+      background: linear-gradient(120deg, rgba(124,92,255,.22), rgba(41,211,255,.10));
+      min-height: 260px;
+      display:flex; align-items:flex-end; justify-content:space-between;
+      padding:18px;
+    }
+    .modalArt .ph{
+      border:1px dashed rgba(255,255,255,.42);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding:10px 12px;
+      font-size:12px;
+      color: rgba(255,255,255,.8);
+    }
+    .modalInfo{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .modalInfo h3{margin:0; font-size:24px}
+    .modalInfo p{margin:0; color:var(--muted); line-height:1.55}
+    .modalBadges{display:flex; gap:10px; flex-wrap:wrap}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.9);
+      font-size:12px;
+    }
+    .modalBody{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:0;
+    }
+    .pane{
+      padding:18px;
+      border-right: 1px solid var(--line);
+    }
+    .pane:last-child{border-right:0}
+    .pane h4{margin:0 0 10px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.85)}
+    .tracks{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .track{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:16px;
+    }
+    .track b{font-size:14px}
+    .track small{color:var(--muted)}
+    .track button{
+      border:1px solid rgba(124,92,255,.35);
+      background: rgba(124,92,255,.14);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .track button:hover{border-color: rgba(124,92,255,.7)}
+    .player{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:12px;
+    }
+    audio{width:100%}
+    .embeds{
+      display:grid;
+      gap:12px;
+    }
+    .embedBox{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:12px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .embedBox iframe{
+      width:100%;
+      height: 152px;
+      border:0;
+      border-radius:14px;
+      margin-top:10px;
+    }
+
+    .close{
+      position:absolute; top:14px; right:14px;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .close:hover{background: rgba(255,255,255,.06)}
+
+    /* Footer */
+    footer{
+      padding:30px 0 44px;
+      color:var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 22px;
+    }
+    .footerGrid{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+    }
+
+    /* Mobile */
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns:1fr}
+      .card{grid-column: span 6}
+      .modalTop{grid-template-columns:1fr}
+      .modalBody{grid-template-columns:1fr}
+      .pane{border-right:0; border-bottom:1px solid var(--line)}
+      .pane:last-child{border-bottom:0}
+    }
+    @media (max-width: 720px){
+      .navlinks{display:none}
+      .hamburger{display:inline-grid; place-items:center}
+      .card{grid-column: span 12}
+      .hero h2{font-size:36px}
+    }
+
+    /* Mobile menu panel */
+    .mobileMenu{
+      display:none;
+      border-top: 1px solid var(--line);
+      padding:12px 0 14px;
+    }
+    .mobileMenu.open{display:block}
+    .mobileMenu a{
+      display:block;
+      padding:12px 10px;
+      border-radius:14px;
+      color:var(--muted);
+    }
+    .mobileMenu a:hover{background:rgba(255,255,255,.05); color:var(--text)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Forever Foreign Home">
+          <div class="logoPh" title="Replace with your logo">FF</div>
+          <div>
+            <h1>Forever Foreign<span>Label roster + streaming</span></h1>
+          </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="#artists">Artists</a>
+          <a href="#releases">Releases</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="cta" id="openSubmit">Submit Music</button>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile">
+        <a href="#artists">Artists</a>
+        <a href="#releases">Releases</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <div class="pill"><span class="dot"></span> Forever Foreign — independent label showcase</div>
+          <h2>Discover the roster.<br/>Stream the sound.</h2>
+          <p>
+            A modern label website built for showcasing signed musicians, spotlighting releases,
+            and letting fans stream tracks directly from your site.
+          </p>
+
+          <div class="heroActions">
+            <a class="cta" href="#artists">Explore Artists</a>
+            <a class="ghost" href="#releases">Latest Releases</a>
+            <a class="ghost" href="#contact">Book / Contact</a>
+          </div>
+        </div>
+
+        <div class="statCard">
+          <div class="statTop">
+            <b>Roster</b>
+            <small id="rosterCount">0 artists</small>
+          </div>
+          <div class="statNum" id="statNum">00</div>
+          <div class="statHint">
+            Click any artist card to open their profile + stream music in a modal.
+            Swap placeholders with real artist images, tracks, and embed links.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="artists">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h3>Featured Artists</h3>
+            <p>Click an artist to open their profile and stream.</p>
+          </div>
+
+          <div class="controls">
+            <div class="input" title="Search artist">
+              <span>🔎</span>
+              <input id="search" type="text" placeholder="Search artists (name, genre, vibe)..." />
+            </div>
+            <select id="filter">
+              <option value="all">All genres</option>
+              <option value="Hip-Hop">Hip-Hop</option>
+              <option value="R&B">R&B</option>
+              <option value="Electronic">Electronic</option>
+              <option value="Rock">Rock</option>
+              <option value="Afrobeats">Afrobeats</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section id="releases">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h3>Latest Releases (Placeholder)</h3>
+            <p>Optional: turn this into a release feed, EP/album grid, or newsletter block.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card" style="grid-column: span 6; cursor:default;">
+            <div class="thumb">Release Cover Placeholder</div>
+            <div class="cardBody">
+              <div class="cardTitle">
+                <h4>Project Title — Single/EP/Album</h4>
+                <span class="tag">New</span>
+              </div>
+              <p class="cardMeta">Short description of the release. Add links to DSPs + press kit.</p>
+              <div class="cardFoot">
+                <span class="mini"><i></i> 2026 • Genre</span>
+                <span>Preview →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column: span 6; cursor:default;">
+            <div class="thumb">Release Cover Placeholder</div>
+            <div class="cardBody">
+              <div class="cardTitle">
+                <h4>Project Title — Single/EP/Album</h4>
+                <span class="tag">Featured</span>
+              </div>
+              <p class="cardMeta">Add a short story: “Recorded in NYC, mixed by…” etc.</p>
+              <div class="cardFoot">
+                <span class="mini"><i></i> 2026 • Genre</span>
+                <span>Preview →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h3>About Forever Foreign</h3>
+            <p>Replace this with your label story, mission, and what you’re building.</p>
+          </div>
+        </div>
+
+        <div class="heroCard" style="padding:18px;">
+          <p style="margin:0;">
+            Forever Foreign is a label built to spotlight boundary-pushing artists and create
+            a clean home for fans to discover and stream music. Add a press-kit link, booking info,
+            and a newsletter signup here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h3>Contact / Bookings</h3>
+            <p>Basic contact form placeholder (front-end only).</p>
+          </div>
+        </div>
+
+        <div class="heroCard" style="padding:18px;">
+          <form onsubmit="event.preventDefault(); alert('Form placeholder — connect this to Formspree / backend later.');">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+              <div class="input"><span>👤</span><input placeholder="Name" required></div>
+              <div class="input"><span>✉️</span><input placeholder="Email" type="email" required></div>
+            </div>
+            <div class="input" style="margin-top:12px;"><span>💬</span><input placeholder="Message" required></div>
+            <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="cta" type="submit">Send Message</button>
+              <button class="ghost" type="button" id="openPressKit">Open Press Kit (placeholder)</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Artist Modal -->
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Artist profile modal">
+      <button class="close" id="closeModal" aria-label="Close">✕</button>
+
+      <div class="modalTop">
+        <div class="modalArt">
+          <div class="ph" id="modalArtPh">Artist Image Placeholder</div>
+          <div class="ph" id="modalHandlePh">@artist_handle</div>
+        </div>
+
+        <div class="modalInfo">
+          <div class="pill"><span class="dot"></span> Forever Foreign Artist</div>
+          <h3 id="modalName">Artist Name</h3>
+          <p id="modalBio">Artist bio goes here. Add a short story, location, influences, and vibe.</p>
+          <div class="modalBadges" id="modalBadges"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="cta" id="modalFollow" href="#" target="_blank" rel="noreferrer">Follow</a>
+            <a class="ghost" id="modalEpk" href="#" target="_blank" rel="noreferrer">Press Kit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="modalBody">
+        <div class="pane">
+          <h4>Stream on-site</h4>
+
+          <div class="tracks" id="trackList"></div>
+
+          <div class="player" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px;">
+              <div>
+                <b id="nowPlaying">Now Playing:</b>
+                <div style="color:var(--muted); font-size:13px;" id="nowPlayingMeta">Select a track</div>
+              </div>
+              <span class="tag" id="trackTag">Audio</span>
+            </div>
+            <audio id="audio" controls preload="none"></audio>
+            <div style="color:var(--muted); font-size:12px; margin-top:8px;">
+              Tip: replace the sample MP3 URLs with your own hosted files (S3, Cloudflare R2, etc.)
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <h4>Streaming embeds (optional)</h4>
+          <div class="embeds" id="embedList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="footerGrid">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="logoPh" style="width:34px; height:34px; border-radius:12px;">FF</div>
+          <div>
+            <div style="font-weight:650; color:rgba(255,255,255,.9); letter-spacing:.06em; text-transform:uppercase;">Forever Foreign</div>
+            <div style="font-size:12px;">© <span id="year"></span> • All rights reserved</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="pill" href="#" aria-label="Instagram placeholder">Instagram</a>
+          <a class="pill" href="#" aria-label="YouTube placeholder">YouTube</a>
+          <a class="pill" href="#" aria-label="Spotify placeholder">Spotify</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Placeholder data (replace with your real roster) ======
+    const artists = [
+      {
+        id: "a1",
+        name: "Artist One",
+        handle: "@artistone",
+        role: "Signed",
+        genre: "Hip-Hop",
+        vibe: "Melodic • NYC",
+        bio: "Placeholder bio for Artist One. Replace with a short artist story and current release highlights.",
+        badges: ["Hip-Hop", "NYC", "Signed"],
+        followUrl: "#",
+        epkUrl: "#",
+        // Provide MP3 URLs you host (or use previews you have rights to)
+        tracks: [
+          { title: "Track One (Sample)", subtitle: "Single • 2:45", src: "https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" },
+          { title: "Track Two (Sample)", subtitle: "Demo • 3:11", src: "https://www2.cs.uic.edu/~i101/SoundFiles/ImperialMarch60.wav" },
+        ],
+        // Optional: embed iframes (Spotify, Apple Music, YouTube)
+        embeds: [
+          { label: "Spotify Embed (placeholder)", iframeSrc: "" },
+          { label: "YouTube Embed (placeholder)", iframeSrc: "" }
+        ]
+      },
+      {
+        id: "a2",
+        name: "Artist Two",
+        handle: "@artisttwo",
+        role: "Signed",
+        genre: "R&B",
+        vibe: "Smooth • Late-night",
+        bio: "Placeholder bio for Artist Two. Add a short paragraph, influences, and latest project.",
+        badges: ["R&B", "Vocal", "Signed"],
+        followUrl: "#",
+        epkUrl: "#",
+        tracks: [
+          { title: "Track One (Sample)", subtitle: "Single • 2:18", src: "https://www2.cs.uic.edu/~i101/SoundFiles/CantinaBand60.wav" },
+          { title: "Track Two (Sample)", subtitle: "Demo • 3:02", src: "https://www2.cs.uic.edu/~i101/SoundFiles/PinkPanther60.wav" },
+        ],
+        embeds: [
+          { label: "Apple Music Embed (placeholder)", iframeSrc: "" }
+        ]
+      },
+      {
+        id: "a3",
+        name: "Artist Three",
+        handle: "@artistthree",
+        role: "Signed",
+        genre: "Electronic",
+        vibe: "Club • Experimental",
+        bio: "Placeholder bio for Artist Three. Add a short artist story and a link to socials.",
+        badges: ["Electronic", "Producer", "Signed"],
+        followUrl: "#",
+        epkUrl: "#",
+        tracks: [
+          { title: "Track One (Sample)", subtitle: "Single • 2:59", src: "https://www2.cs.uic.edu/~i101/SoundFiles/gettysburg10.wav" },
+        ],
+        embeds: []
+      },
+      {
+        id: "a4",
+        name: "Artist Four",
+        handle: "@artistfour",
+        role: "Signed",
+        genre: "Afrobeats",
+        vibe: "Bright • Dance",
+        bio: "Placeholder bio for Artist Four. Replace with real bio + new release info.",
+        badges: ["Afrobeats", "Dance", "Signed"],
+        followUrl: "#",
+        epkUrl: "#",
+        tracks: [
+          { title: "Track One (Sample)", subtitle: "Single • 2:40", src: "https://www2.cs.uic.edu/~i101/SoundFiles/BabyElephantWalk60.wav" },
+        ],
+        embeds: []
+      },
+      {
+        id: "a5",
+        name: "Artist Five",
+        handle: "@artistfive",
+        role: "Signed",
+        genre: "Rock",
+        vibe: "Live • Grit",
+        bio: "Placeholder bio for Artist Five. Add touring info, influences, and press quotes.",
+        badges: ["Rock", "Live", "Signed"],
+        followUrl: "#",
+        epkUrl: "#",
+        tracks: [
+          { title: "Track One (Sample)", subtitle: "Single • 3:20", src: "https://www2.cs.uic.edu/~i101/SoundFiles/ClassicRock.mp3" },
+        ],
+        embeds: []
+      },
+      {
+        id: "a6",
+        name: "Artist Six",
+        handle: "@artistsix",
+        role: "Signed",
+        genre: "Hip-Hop",
+        vibe: "Raw • Storytelling",
+        bio: "Placeholder bio for Artist Six. Replace with real bio + featured tracks.",
+        badges: ["Hip-Hop", "Lyricist", "Signed"],
+        followUrl: "#",
+        epkUrl: "#",
+        tracks: [
+          { title: "Track One (Sample)", subtitle: "Single • 2:55", src: "https://www2.cs.uic.edu/~i101/SoundFiles/taunt.wav" },
+        ],
+        embeds: []
+      }
+    ];
+
+    // ====== Elements ======
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const filter = document.getElementById("filter");
+
+    const backdrop = document.getElementById("backdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+    const modalName = document.getElementById("modalName");
+    const modalBio = document.getElementById("modalBio");
+    const modalBadges = document.getElementById("modalBadges");
+    const modalArtPh = document.getElementById("modalArtPh");
+    const modalHandlePh = document.getElementById("modalHandlePh");
+    const modalFollow = document.getElementById("modalFollow");
+    const modalEpk = document.getElementById("modalEpk");
+
+    const trackList = document.getElementById("trackList");
+    const audio = document.getElementById("audio");
+    const nowPlayingMeta = document.getElementById("nowPlayingMeta");
+    const trackTag = document.getElementById("trackTag");
+
+    const embedList = document.getElementById("embedList");
+
+    // Header actions
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const openSubmit = document.getElementById("openSubmit");
+    const openPressKit = document.getElementById("openPressKit");
+
+    // Stats
+    const rosterCount = document.getElementById("rosterCount");
+    const statNum = document.getElementById("statNum");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    rosterCount.textContent = `${artists.length} artists`;
+    statNum.textContent = String(artists.length).padStart(2,"0");
+
+    // ====== Render ======
+    function render(list){
+      grid.innerHTML = "";
+      list.forEach(a => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.setAttribute("data-id", a.id);
+        el.innerHTML = `
+          <div class="thumb">Artist Photo Placeholder</div>
+          <div class="cardBody">
+            <div class="cardTitle">
+              <h4>${a.name}</h4>
+              <span class="tag">${a.genre}</span>
+            </div>
+            <p class="cardMeta">${a.vibe} • ${a.role}</p>
+            <div class="cardFoot">
+              <span class="mini"><i></i> ${a.handle}</span>
+              <span>Open →</span>
+            </div>
+          </div>
+        `;
+        el.addEventListener("click", () => openArtist(a.id));
+        grid.appendChild(el);
+      });
+
+      if(list.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "heroCard";
+        empty.style.gridColumn = "1 / -1";
+        empty.style.padding = "18px";
+        empty.innerHTML = `<p style="margin:0; color:var(--muted);">No artists match your search/filter. Try another keyword.</p>`;
+        grid.appendChild(empty);
+      }
+    }
+
+    function getFiltered(){
+      const q = (search.value || "").trim().toLowerCase();
+      const g = filter.value;
+
+      return artists.filter(a => {
+        const matchesQuery =
+          !q ||
+          a.name.toLowerCase().includes(q) ||
+          a.genre.toLowerCase().includes(q) ||
+          a.vibe.toLowerCase().includes(q) ||
+          a.handle.toLowerCase().includes(q);
+
+        const matchesGenre = (g === "all") || (a.genre === g);
+        return matchesQuery && matchesGenre;
+      });
+    }
+
+    search.addEventListener("input", () => render(getFiltered()));
+    filter.addEventListener("change", () => render(getFiltered()));
+
+    // ====== Modal logic ======
+    function openArtist(id){
+      const a = artists.find(x => x.id === id);
+      if(!a) return;
+
+      // Reset player
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      nowPlayingMeta.textContent = "Select a track";
+      trackTag.textContent = "Audio";
+
+      // Fill basic info
+      modalName.textContent = a.name;
+      modalBio.textContent = a.bio;
+      modalHandlePh.textContent = a.handle;
+      modalArtPh.textContent = "Artist Image Placeholder";
+      modalFollow.href = a.followUrl || "#";
+      modalEpk.href = a.epkUrl || "#";
+
+      // Badges
+      modalBadges.innerHTML = "";
+      (a.badges || []).forEach(b => {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = b;
+        modalBadges.appendChild(badge);
+      });
+
+      // Track list
+      trackList.innerHTML = "";
+      (a.tracks || []).forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "track";
+        row.innerHTML = `
+          <div>
+            <b>${t.title}</b><br/>
+            <small>${t.subtitle || ""}</small>
+          </div>
+          <button type="button">Play</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          playTrack(a, t, idx);
+        });
+        trackList.appendChild(row);
+      });
+
+      if(!(a.tracks || []).length){
+        const none = document.createElement("div");
+        none.className = "embedBox";
+        none.textContent = "No on-site tracks added yet. Add hosted MP3 URLs in the artists[] data.";
+        trackList.appendChild(none);
+      }
+
+      // Embeds
+      embedList.innerHTML = "";
+      const embeds = (a.embeds || []).filter(e => e.iframeSrc);
+      if(embeds.length){
+        embeds.forEach(e => {
+          const box = document.createElement("div");
+          box.className = "embedBox";
+          box.innerHTML = `
+            <b style="color:rgba(255,255,255,.9)">${e.label}</b>
+            <iframe loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              src="${e.iframeSrc}"></iframe>
+          `;
+          embedList.appendChild(box);
+        });
+      } else {
+        const tip = document.createElement("div");
+        tip.className = "embedBox";
+        tip.innerHTML = `
+          <b style="color:rgba(255,255,255,.9)">No embeds added (yet)</b><br/>
+          Paste Spotify/Apple Music/YouTube iframe links into the <code>artists[].embeds[].iframeSrc</code> fields to show them here.
+        `;
+        embedList.appendChild(tip);
+      }
+
+      // Open modal
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function playTrack(artist, track, idx){
+      if(!track?.src) return;
+      audio.pause();
+      audio.src = track.src;
+      audio.load();
+      audio.play().catch(()=>{});
+      nowPlayingMeta.textContent = `${artist.name} — ${track.title}`;
+      trackTag.textContent = "Playing";
+    }
+
+    function closeModal(){
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      audio.pause();
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if(e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeModal();
+    });
+
+    // Mobile menu
+    hamburger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+    // Placeholder buttons
+    openSubmit.addEventListener("click", () => {
+      alert("Submit Music placeholder — connect this button to a submission form or email.");
+    });
+    openPressKit.addEventListener("click", () => {
+      alert("Press Kit placeholder — link this to a PDF or a press-kit page.");
+    });
+
+    // Initial render
+    render(artists);
+  </script>
+</body>
+</html>
